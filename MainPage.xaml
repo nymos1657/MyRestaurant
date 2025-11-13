@@ -1,0 +1,54 @@
+﻿<Page
+    x:Class="MyRes.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:App1"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+
+    <StackPanel Padding="20" Spacing="16" Background="#FFF8F8F8">
+        <TextBlock Text="🍽️ My Restaurant" FontSize="28" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- Menu Selection -->
+        <TextBlock Text="Menu:" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <RadioButton x:Name="ChickenRadio" Content="🍗 Chicken" IsChecked="True"/>
+            <RadioButton x:Name="EggRadio" Content="🥚 Egg"/>
+        </StackPanel>
+
+        <!-- Quantity -->
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Quantity:" VerticalAlignment="Center"/>
+            <TextBox x:Name="QuantityTextBox"
+         Width="90"
+         PlaceholderText="Enter quantity"
+         InputScope="Number"
+         TextChanged="QuantityTextBox_TextChanged" />
+
+        </StackPanel>
+
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button x:Name="SubmitButton" Content="📤 Submit New Request" Click="SubmitNewRequest"/>
+            <Button x:Name="CopyButton" Content="📋 Copy Previous Request" Click="CopyPreviousRequest"/>
+        </StackPanel>
+
+        <!-- Egg Quality + Prepare -->
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Egg Quality:" VerticalAlignment="Center"/>
+            <TextBlock x:Name="EggQualityText" Width="50" VerticalAlignment="Center"/>
+            <Button x:Name="PrepareButton" Content="👨‍🍳 Prepare Food" Click="PrepareFood"/>
+        </StackPanel>
+
+
+        <!-- Results -->
+        <TextBlock Text="Results:" FontWeight="SemiBold"/>
+        <TextBox x:Name="ResultsTextBox" AcceptsReturn="True" TextWrapping="Wrap" Height="120" Background="WhiteSmoke"/>
+    </StackPanel>
+
+
+</Page>
